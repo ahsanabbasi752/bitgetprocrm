@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Transactions | Bitget Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<h2>BITGET PRO</h2>
+
+<p>Secure Admin Panel</p>
+
+</div>
+
+
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i> Dashboard
+</a>
+
+
+<a href="users.html">
+<i class="fa-solid fa-users"></i> Users
+</a>
+
+
+<a href="deposits.html">
+<i class="fa-solid fa-money-bill-transfer"></i> Deposits
+</a>
+
+
+<a href="withdraw.html">
+<i class="fa-solid fa-wallet"></i> Withdraw
+</a>
+
+
+<a href="transactions.html" class="active-menu">
+<i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions
+</a>
+
+
+<a href="trading.html">
+<i class="fa-solid fa-chart-column"></i> Trading
+</a>
+
+
+<a href="notification.html">
+<i class="fa-solid fa-bell"></i> Notifications
+</a>
+
+
+<a href="setting.html">
+<i class="fa-solid fa-gear"></i> Settings
+</a>
+
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+
+</div>
+
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="topbar">
+
+
+<div>
+
+<h1>Transactions Management</h1>
+
+<p>Monitor all user transactions</p>
+
+</div>
+
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<span>Administrator</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>Total Transactions</h3>
+
+<h1>
+4580
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Completed</h3>
+
+<h1>
+4200
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Pending</h3>
+
+<h1>
+250
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Failed</h3>
+
+<h1>
+130
+</h1>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="user-toolbar">
+
+
+<input 
+class="search-input"
+type="text"
+placeholder="Search Transaction">
+
+
+
+<button onclick="openTransaction()" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+New Transaction
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div id="transactionBox" class="profile-box" style="display:none;">
+
+
+<h2>
+Add New Transaction
+</h2>
+
+
+
+<input 
+id="transactionUser"
+type="text"
+placeholder="User Name">
+
+
+
+<select id="transactionCountry">
+
+
+<option value="Pakistan|PKR|₨|🇵🇰">
+
+🇵🇰 Pakistan - PKR ₨
+
+</option>
+
+
+<option value="India|INR|₹|🇮🇳">
+
+🇮🇳 India - INR ₹
+
+</option>
+
+
+<option value="UAE|AED|د.إ|🇦🇪">
+
+🇦🇪 UAE - AED د.إ
+
+</option>
+
+
+<option value="USA|USD|$|🇺🇸">
+
+🇺🇸 USA - USD $
+
+</option>
+
+
+<option value="UK|GBP|£|🇬🇧">
+
+🇬🇧 UK - GBP £
+
+</option>
+
+
+<option value="China|CNY|¥|🇨🇳">
+
+🇨🇳 China - CNY ¥
+
+</option><option value="Brazil|BRL|R$|🇧🇷">
+
+🇧🇷 Brazil - BRL R$
+
+</option>
+
+
+<option value="Bangladesh|BDT|৳|🇧🇩">
+
+🇧🇩 Bangladesh - BDT ৳
+
+</option>
+
+
+<option value="Nepal|NPR|₨|🇳🇵">
+
+🇳🇵 Nepal - NPR ₨
+
+</option>
+
+
+<option value="Japan|JPY|¥|🇯🇵">
+
+🇯🇵 Japan - JPY ¥
+
+</option>
+
+
+<option value="Saudi Arabia|SAR|﷼|🇸🇦">
+
+🇸🇦 Saudi Arabia - SAR ﷼
+
+</option>
+
+
+</select>
+
+
+
+
+
+<input 
+id="transactionAmount"
+type="number"
+placeholder="Transaction Amount">
+
+
+
+
+
+<select id="transactionType">
+
+
+<option>
+Deposit
+</option>
+
+
+<option>
+Withdraw
+</option>
+
+
+<option>
+Trade
+</option>
+
+
+</select>
+
+
+
+
+
+<select id="transactionStatus">
+
+
+<option>
+Completed
+</option>
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+Failed
+</option>
+
+
+</select>
+
+
+
+
+
+<button onclick="saveTransaction()" class="add-btn">
+
+Save Transaction
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<table class="user-table">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>User</th>
+
+<th>Country</th>
+
+<th>Type</th>
+
+<th>Amount</th>
+
+<th>Date</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+
+
+
+
+
+<tbody id="transactionTable">
+
+
+
+<tr>
+
+<td>TX1001</td>
+
+<td>Ali Khan</td>
+
+<td>
+🇵🇰 Pakistan (PKR)
+</td>
+
+<td>
+Deposit
+</td>
+
+<td>
+₨50000
+</td>
+
+<td>
+24 Jul 2026
+</td>
+
+
+<td>
+
+<span class="status-active">
+Completed
+</span>
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>TX1002</td>
+
+<td>Ahmed Raza</td>
+
+<td>
+🇮🇳 India (INR)
+</td>
+
+<td>
+Withdraw
+</td>
+
+<td>
+₹12000
+</td>
+
+<td>
+24 Jul 2026
+</td>
+
+
+<td>
+
+<span class="status-block">
+Pending
+</span>
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>TX1003</td>
+
+<td>Usman Ali</td>
+
+<td>
+🇺🇸 USA (USD)
+</td>
+
+<td>
+Trade
+</td>
+
+<td>
+$850
+</td>
+
+<td>
+24 Jul 2026
+</td>
+
+
+<td>
+
+<span class="status-active">
+Completed
+</span>
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div><script>
+
+
+function openTransaction(){
+
+document.getElementById("transactionBox").style.display="block";
+
+}
+
+
+
+
+
+function saveTransaction(){
+
+
+let user = document.getElementById("transactionUser").value;
+
+
+let countryData = document.getElementById("transactionCountry").value;
+
+
+let amount = document.getElementById("transactionAmount").value;
+
+
+let type = document.getElementById("transactionType").value;
+
+
+let status = document.getElementById("transactionStatus").value;
+
+
+
+if(user==="" || amount===""){
+
+
+alert("Please fill User Name and Amount");
+
+
+return;
+
+
+}
+
+
+
+
+
+let data = countryData.split("|");
+
+
+
+let country = data[0];
+
+let currency = data[1];
+
+let symbol = data[2];
+
+let flag = data[3];
+
+
+
+
+
+let table = document.getElementById("transactionTable");
+
+
+
+let row = table.insertRow();
+
+
+
+let id = "TX" + (1000 + table.rows.length);
+
+
+
+let date = new Date().toLocaleDateString();
+
+
+
+
+
+row.innerHTML = `
+
+
+<td>${id}</td>
+
+
+<td>${user}</td>
+
+
+<td>
+
+${flag} ${country} (${currency})
+
+</td>
+
+
+<td>
+
+${type}
+
+</td>
+
+
+<td>
+
+${symbol}${amount}
+
+</td>
+
+
+<td>
+
+${date}
+
+</td>
+
+
+<td>
+
+
+<span class="status-active">
+
+${status}
+
+</span>
+
+
+</td>
+
+
+`;
+
+
+
+
+alert("Transaction Added Successfully");
+
+
+
+document.getElementById("transactionBox").style.display="none";
+
+
+
+document.getElementById("transactionUser").value="";
+
+
+document.getElementById("transactionAmount").value="";
+
+
+}
+
+
+
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings | Bitget Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+<body>
+
+
+<div class="sidebar">
+
+<div class="logo">
+<h2>BITGET PRO</h2>
+<p>Secure Admin Panel</p>
+</div>
+
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i> Dashboard
+</a>
+
+
+<a href="users.html">
+<i class="fa-solid fa-users"></i> Users
+</a>
+
+
+<a href="deposits.html">
+<i class="fa-solid fa-money-bill-transfer"></i> Deposits
+</a>
+
+
+<a href="withdraw.html">
+<i class="fa-solid fa-wallet"></i> Withdraw
+</a>
+
+
+<a href="transactions.html">
+<i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions
+</a>
+
+
+<a href="trading.html">
+<i class="fa-solid fa-chart-column"></i> Trading
+</a>
+
+
+<a href="notification.html">
+<i class="fa-solid fa-bell"></i> Notifications
+</a>
+
+
+<a href="setting.html" class="active-menu">
+<i class="fa-solid fa-gear"></i> Settings
+</a>
+
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i> Logout
+</a>
+
+
+</div>
+
+
+<div class="main">
+
+
+<div class="topbar">
+
+<div>
+<h1>Settings</h1>
+<p>Manage Admin Panel Settings</p>
+</div>
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+<span>Administrator</span>
+
+</div>
+
+</div>
+
+
+
+<div class="cards">
+
+
+<div class="card">
+<h3>Admin Name</h3>
+<h1>Admin</h1>
+</div>
+
+
+<div class="card">
+<h3>Security</h3>
+<h1>ON</h1>
+</div>
+
+
+<div class="card">
+<h3>System Status</h3>
+<h1>Active</h1>
+</div>
+
+
+</div>
+
+
+
+
+<div class="table">
+
+
+<h2>Account Settings</h2>
+
+
+<table>
+
+
+<tr>
+<th>Option</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+
+
+<tr>
+
+<td>Admin Profile</td>
+
+<td>
+<span class="status-active">Active</span>
+</td>
+
+<td>
+
+<button class="edit-btn" onclick="openProfile()">
+Edit
+</button>
+
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>Password Protection</td>
+
+<td>
+<span class="status-active">Enabled</span>
+</td>
+
+<td>
+
+<button class="edit-btn" onclick="openPassword()">
+Change
+</button>
+
+</td>
+
+</tr>
+
+
+
+
+<tr>
+
+<td>Two Factor Security</td>
+
+<td>
+<span class="status-active">Enabled</span>
+</td>
+
+<td>
+
+<button class="edit-btn" onclick="openTwoFactor()">
+Manage
+</button>
+
+</td>
+
+</tr>
+
+
+</table>
+
+</div>
+
+
+
+
+
+<div id="profileBox" class="profile-box" style="display:none;">
+
+
+<h2>Admin Profile</h2>
+
+
+<input type="text" value="Administrator">
+
+
+<input type="email" value="admin@bitgetpro.com">
+
+
+<button onclick="saveProfile()">
+Save Profile
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="passwordBox" class="profile-box" style="display:none;">
+
+
+<h2>Change Password</h2>
+
+
+<input type="password" placeholder="Old Password">
+
+
+<input type="password" placeholder="New Password">
+
+
+<input type="password" placeholder="Confirm Password">
+
+
+<button onclick="changePassword()">
+Update Password
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="twoFactorBox" class="profile-box" style="display:none;">
+
+
+<h2>Two Factor Security</h2>
+
+
+<p>Google Authenticator Security</p>
+
+
+<input type="text" placeholder="Enter Verification Code">
+
+
+<button onclick="enableTwoFactor()">
+Enable 2FA
+</button>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+<script>
+
+function hideAll(){
+
+document.getElementById("profileBox").style.display="none";
+
+document.getElementById("passwordBox").style.display="none";
+
+document.getElementById("twoFactorBox").style.display="none";
+
+}
+
+
+
+function openProfile(){
+
+hideAll();
+
+document.getElementById("profileBox").style.display="block";
+
+}
+
+
+
+function openPassword(){
+
+hideAll();
+
+document.getElementById("passwordBox").style.display="block";
+
+}
+
+
+
+function openTwoFactor(){
+
+hideAll();
+
+document.getElementById("twoFactorBox").style.display="block";
+
+}
+
+
+
+function saveProfile(){
+
+alert("Profile Updated Successfully");
+
+}
+
+
+
+function changePassword(){
+
+alert("Password Updated Successfully");
+
+}
+
+
+
+function enableTwoFactor(){
+
+alert("Two Factor Security Enabled Successfully");
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

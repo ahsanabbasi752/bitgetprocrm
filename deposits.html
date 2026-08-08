@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deposits | Bitget Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<h2>BITGET PRO</h2>
+
+<p>Secure Admin Panel</p>
+
+</div>
+
+
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+
+<a href="users.html">
+<i class="fa-solid fa-users"></i>
+Users
+</a>
+
+
+<a href="deposits.html" class="active-menu">
+<i class="fa-solid fa-money-bill-transfer"></i>
+Deposits
+</a>
+
+
+<a href="withdraw.html">
+<i class="fa-solid fa-wallet"></i>
+Withdraw
+</a>
+
+
+<a href="transactions.html">
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+Transactions
+</a>
+
+
+<a href="trading.html">
+<i class="fa-solid fa-chart-column"></i>
+Trading
+</a>
+
+
+<a href="notification.html">
+<i class="fa-solid fa-bell"></i>
+Notifications
+</a>
+
+
+<a href="setting.html">
+<i class="fa-solid fa-gear"></i>
+Settings
+</a>
+
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="topbar">
+
+
+<div>
+
+<h1>Deposits Management</h1>
+
+<p>Manage all user deposits</p>
+
+</div>
+
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<span>Administrator</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>Total Deposits</h3>
+
+<h1>
+$425,800
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Pending</h3>
+
+<h1>
+18
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Approved</h3>
+
+<h1>
+396
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Rejected</h3>
+
+<h1>
+12
+</h1>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="user-toolbar">
+
+
+<input 
+class="search-input"
+type="text"
+placeholder="Search Deposit">
+
+
+
+<button onclick="openDeposit()" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+New Deposit
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<div id="depositBox" class="profile-box" style="display:none;">
+
+
+<h2>
+New Deposit
+</h2>
+
+
+
+
+<input 
+id="depositUser"
+type="text"
+placeholder="User Name">
+
+
+
+
+
+
+<select id="depositCountry">
+
+
+<option value="Pakistan|PKR|₨|🇵🇰">
+
+🇵🇰 Pakistan - PKR ₨
+
+</option>
+
+
+
+<option value="India|INR|₹|🇮🇳">
+
+🇮🇳 India - INR ₹
+
+</option>
+
+
+
+<option value="UAE|AED|د.إ|🇦🇪">
+
+🇦🇪 UAE - AED د.إ
+
+</option>
+
+
+
+<option value="Brazil|BRL|R$|🇧🇷">
+
+🇧🇷 Brazil - BRL R$
+
+</option>
+
+
+
+<option value="Bangladesh|BDT|৳|🇧🇩">
+
+🇧🇩 Bangladesh - BDT ৳
+
+</option>
+
+
+
+<option value="Nepal|NPR|₨|🇳🇵">
+
+🇳🇵 Nepal - NPR ₨
+
+</option>
+
+
+
+<option value="China|CNY|¥|🇨🇳">
+
+🇨🇳 China - CNY ¥
+
+</option><option value="USA|USD|$|🇺🇸">
+
+🇺🇸 USA - USD $
+
+</option>
+
+
+<option value="UK|GBP|£|🇬🇧">
+
+🇬🇧 UK - GBP £
+
+</option>
+
+
+<option value="Europe|EUR|€|🇪🇺">
+
+🇪🇺 Europe - EUR €
+
+</option>
+
+
+<option value="Japan|JPY|¥|🇯🇵">
+
+🇯🇵 Japan - JPY ¥
+
+</option>
+
+
+<option value="Saudi Arabia|SAR|﷼|🇸🇦">
+
+🇸🇦 Saudi Arabia - SAR ﷼
+
+</option>
+
+
+<option value="Turkey|TRY|₺|🇹🇷">
+
+🇹🇷 Turkey - TRY ₺
+
+</option>
+
+
+</select>
+
+
+
+
+
+<input 
+id="depositAmount"
+type="number"
+placeholder="Deposit Amount">
+
+
+
+
+
+<select id="depositMethod">
+
+
+<option>
+USDT TRC20
+</option>
+
+
+<option>
+USDT BEP20
+</option>
+
+
+<option>
+BTC
+</option>
+
+
+<option>
+ETH
+</option>
+
+
+<option>
+BNB
+</option>
+
+
+<option>
+Bank Transfer
+</option>
+
+
+</select>
+
+
+
+
+
+<select id="depositStatus">
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+Approved
+</option>
+
+
+<option>
+Rejected
+</option>
+
+
+</select>
+
+
+
+
+
+<button onclick="saveDeposit()" class="add-btn">
+
+Save Deposit
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+
+<table class="user-table">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>User</th>
+
+<th>Country</th>
+
+<th>Method</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+
+</thead>
+
+
+
+
+
+
+<tbody id="depositTable">
+
+
+
+<tr>
+
+
+<td>1001</td>
+
+
+<td>Ali Khan</td>
+
+
+<td>
+🇵🇰 Pakistan (PKR)
+</td>
+
+
+<td>
+USDT TRC20
+</td>
+
+
+<td>
+₨50000
+</td>
+
+
+<td>
+
+<span class="status-active">
+Approved
+</span>
+
+</td>
+
+
+
+<td>
+
+
+<button class="edit-btn" onclick="approveDeposit(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectDeposit(this)">
+Reject
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+
+
+
+
+
+<tr>
+
+
+<td>1002</td>
+
+
+<td>Ahmed Raza</td>
+
+
+<td>
+🇺🇸 USA (USD)
+</td>
+
+
+<td>
+BTC
+</td>
+
+
+<td>
+$1200
+</td>
+
+
+<td>
+
+<span class="status-block">
+Pending
+</span>
+
+</td>
+
+
+
+<td>
+
+
+<button class="edit-btn" onclick="approveDeposit(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectDeposit(this)">
+Reject
+</button>
+
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div><script>
+
+
+function openDeposit(){
+
+document.getElementById("depositBox").style.display="block";
+
+}
+
+
+
+
+
+function saveDeposit(){
+
+
+let user = document.getElementById("depositUser").value;
+
+
+let countryData = document.getElementById("depositCountry").value;
+
+
+let amount = document.getElementById("depositAmount").value;
+
+
+let method = document.getElementById("depositMethod").value;
+
+
+let status = document.getElementById("depositStatus").value;
+
+
+
+if(user==="" || amount===""){
+
+
+alert("Please fill User Name and Amount");
+
+
+return;
+
+
+}
+
+
+
+
+let data = countryData.split("|");
+
+
+
+let country = data[0];
+
+let currency = data[1];
+
+let symbol = data[2];
+
+let flag = data[3];
+
+
+
+
+
+let table = document.getElementById("depositTable");
+
+
+
+let row = table.insertRow();
+
+
+
+let id = 1000 + table.rows.length;
+
+
+
+
+
+row.innerHTML = `
+
+
+<td>${id}</td>
+
+
+<td>${user}</td>
+
+
+<td>
+
+${flag} ${country} (${currency})
+
+</td>
+
+
+<td>
+
+${method}
+
+</td>
+
+
+<td>
+
+${symbol}${amount}
+
+</td>
+
+
+<td>
+
+
+<span class="status-block">
+
+${status}
+
+</span>
+
+
+</td>
+
+
+<td>
+
+
+<button class="edit-btn" onclick="approveDeposit(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectDeposit(this)">
+Reject
+</button>
+
+
+</td>
+
+
+`;
+
+
+
+alert("Deposit Added Successfully");
+
+
+
+document.getElementById("depositBox").style.display="none";
+
+
+
+document.getElementById("depositUser").value="";
+
+
+document.getElementById("depositAmount").value="";
+
+
+}
+
+
+
+
+
+function approveDeposit(button){
+
+
+let row = button.parentElement.parentElement;
+
+
+
+row.cells[5].innerHTML = `
+
+<span class="status-active">
+Approved
+</span>
+
+`;
+
+
+
+alert("Deposit Approved");
+
+
+}
+
+
+
+
+
+function rejectDeposit(button){
+
+
+let row = button.parentElement.parentElement;
+
+
+
+row.cells[5].innerHTML = `
+
+<span class="status-block">
+Rejected
+</span>
+
+`;
+
+
+
+alert("Deposit Rejected");
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

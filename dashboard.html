@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bitget Secure Admin Panel</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<h2>BITGET PRO</h2>
+
+<p>Secure Admin Panel</p>
+
+</div>
+
+
+
+<a href="dashboard.html" class="active-menu">
+
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+
+</a>
+
+
+
+<a href="users.html">
+
+<i class="fa-solid fa-users"></i>
+Users
+
+</a>
+
+
+
+<a href="deposits.html">
+
+<i class="fa-solid fa-money-bill-transfer"></i>
+Deposits
+
+</a>
+
+
+
+<a href="withdraw.html">
+
+<i class="fa-solid fa-wallet"></i>
+Withdraw
+
+</a>
+
+
+
+<a href="transactions.html">
+
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+Transactions
+
+</a>
+
+
+
+<a href="trading.html">
+
+<i class="fa-solid fa-chart-column"></i>
+Trading
+
+</a>
+
+
+
+<a href="notification.html">
+
+<i class="fa-solid fa-bell"></i>
+Notifications
+
+</a>
+
+
+
+<a href="setting.html">
+
+<i class="fa-solid fa-gear"></i>
+Settings
+
+</a>
+
+
+
+<a href="index.html">
+
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+
+</a>
+
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="topbar">
+
+
+<div class="left-top">
+
+
+<h1>
+Dashboard
+</h1>
+
+
+<p>
+Welcome Back Administrator
+</p>
+
+
+</div>
+
+
+
+
+<div class="right-top">
+
+
+<div class="search-box">
+
+
+<i class="fa-solid fa-magnifying-glass"></i>
+
+
+<input type="text" placeholder="Search">
+
+
+</div>
+
+
+
+
+<div class="icon-box">
+
+<i class="fa-solid fa-bell"></i>
+
+</div>
+
+
+
+
+<div class="icon-box">
+
+<i class="fa-solid fa-envelope"></i>
+
+</div>
+
+
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<span>
+Administrator
+</span>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<div class="market">
+
+
+<marquee scrollamount="8">
+
+
+🟢 BTC $118250 ▲2.40%
+
+
+🟡 ETH $4820 ▲1.60%
+
+
+🔵 BNB $915 ▲0.80%
+
+
+🟣 SOL $245 ▲3.20%
+
+
+🔴 XRP $3.15 ▼0.45%
+
+
+
+</marquee>
+
+
+</div><div class="cards">
+
+
+<div class="card">
+
+<h3>Total Users</h3>
+
+<h1 id="totalUsers">
+0
+</h1>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Active Users</h3>
+
+<h1 id="activeUsers">
+0
+</h1>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Total Deposits</h3>
+
+<h1 id="totalDeposits">
+$0
+</h1>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Total Withdraw</h3>
+
+<h1 id="totalWithdraw">
+$0
+</h1>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Trading Volume</h3>
+
+<h1>
+$950K
+</h1>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>Today's Profit</h3>
+
+<h1>
+$12,800
+</h1>
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div class="chart">
+
+
+<h2>
+Live Trading Market
+</h2>
+
+
+
+<div class="chart-box">
+
+
+<div class="tradingview-widget-container">
+
+
+<div id="tradingview_chart"></div>
+
+
+<script src="https://s3.tradingview.com/tv.js"></script>
+
+
+
+<script>
+
+
+new TradingView.widget({
+
+
+"width":"100%",
+
+
+"height":450,
+
+
+"symbol":"BINANCE:BTCUSDT",
+
+
+"interval":"15",
+
+
+"timezone":"Etc/UTC",
+
+
+"theme":"dark",
+
+
+"style":"1",
+
+
+"locale":"en",
+
+
+"toolbar_bg":"#111111",
+
+
+"enable_publishing":false,
+
+
+"allow_symbol_change":true,
+
+
+"container_id":"tradingview_chart"
+
+
+
+});
+
+
+</script>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+<div class="bottom-section">
+
+
+
+<div class="panel">
+
+
+<h2>
+Recent Users
+</h2>
+
+
+<ul id="recentUsers">
+
+
+<li>
+Loading...
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="panel">
+
+
+<h2>
+Recent Deposits
+</h2>
+
+
+<ul id="recentDeposits">
+
+
+<li>
+Loading...
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="panel">
+
+
+<h2>
+Recent Withdraws
+</h2>
+
+
+<ul id="recentWithdraw">
+
+
+<li>
+Loading...
+</li>
+
+
+</ul>
+
+
+</div>
+
+
+
+</div><script>
+
+
+function loadDashboard(){
+
+
+
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+let deposits = JSON.parse(localStorage.getItem("deposits")) || [];
+
+let withdraws = JSON.parse(localStorage.getItem("withdraws")) || [];
+
+
+
+
+
+document.getElementById("totalUsers").innerHTML = users.length;
+
+
+
+let active = users.filter(user => user.status === "Active").length;
+
+
+document.getElementById("activeUsers").innerHTML = active;
+
+
+
+
+
+
+let depositTotal = 0;
+
+
+deposits.forEach(item => {
+
+
+depositTotal += Number(item.amount);
+
+
+});
+
+
+
+document.getElementById("totalDeposits").innerHTML = "$" + depositTotal;
+
+
+
+
+
+
+
+let withdrawTotal = 0;
+
+
+withdraws.forEach(item => {
+
+
+withdrawTotal += Number(item.amount);
+
+
+});
+
+
+
+document.getElementById("totalWithdraw").innerHTML = "$" + withdrawTotal;
+
+
+
+
+
+
+
+
+
+let userList = document.getElementById("recentUsers");
+
+
+userList.innerHTML="";
+
+
+
+users.slice(-5).reverse().forEach(user=>{
+
+
+userList.innerHTML += `
+
+<li>
+👤 ${user.name}
+</li>
+
+`;
+
+
+
+});
+
+
+
+
+
+
+
+
+let depositList = document.getElementById("recentDeposits");
+
+
+depositList.innerHTML="";
+
+
+
+deposits.slice(-5).reverse().forEach(item=>{
+
+
+depositList.innerHTML += `
+
+<li>
+
+💰 ${item.amount} ${item.currency} ${item.status}
+
+</li>
+
+`;
+
+
+});
+
+
+
+
+
+
+
+let withdrawList = document.getElementById("recentWithdraw");
+
+
+withdrawList.innerHTML="";
+
+
+
+withdraws.slice(-5).reverse().forEach(item=>{
+
+
+withdrawList.innerHTML += `
+
+<li>
+
+💸 ${item.amount} ${item.currency} ${item.status}
+
+</li>
+
+
+`;
+
+
+});
+
+
+
+}
+
+
+
+
+loadDashboard();
+
+
+</script>
+
+
+
+</body>
+
+</html>

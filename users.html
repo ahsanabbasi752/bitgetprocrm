@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Users Management | Bitget Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<h2>BITGET PRO</h2>
+
+<p>Secure Admin Panel</p>
+
+</div>
+
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+
+<a href="users.html" class="active-menu">
+<i class="fa-solid fa-users"></i>
+Users
+</a>
+
+
+<a href="deposits.html">
+<i class="fa-solid fa-money-bill-transfer"></i>
+Deposits
+</a>
+
+
+<a href="withdraw.html">
+<i class="fa-solid fa-wallet"></i>
+Withdraw
+</a>
+
+
+<a href="transactions.html">
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+Transactions
+</a>
+
+
+<a href="trading.html">
+<i class="fa-solid fa-chart-column"></i>
+Trading
+</a>
+
+
+<a href="notification.html">
+<i class="fa-solid fa-bell"></i>
+Notifications
+</a>
+
+
+<a href="setting.html">
+<i class="fa-solid fa-gear"></i>
+Settings
+</a>
+
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+
+</div>
+
+
+
+
+<div class="main">
+
+
+<div class="topbar">
+
+
+<div>
+
+<h1>Users Management</h1>
+
+<p>Manage all registered users</p>
+
+</div>
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<span>Administrator</span>
+
+</div>
+
+
+</div>
+
+
+
+
+<div class="user-toolbar">
+
+
+<input 
+type="text"
+class="search-input"
+placeholder="Search User">
+
+
+<button onclick="openAddUser()" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+Add User
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="addUserBox" class="profile-box" style="display:none;">
+
+
+<h2 id="formTitle">
+Add New User
+</h2>
+
+
+
+<input id="userName" type="text" placeholder="Full Name">
+
+
+<input id="userEmail" type="email" placeholder="Email Address">
+
+
+<input id="userPhone" type="text" placeholder="Phone Number">
+
+
+<input id="userBalance" type="number" placeholder="Account Balance">
+
+
+<select id="userCountry">
+
+
+<option value="🇵🇰 Pakistan|PKR|₨">
+🇵🇰 Pakistan - PKR ₨
+</option>
+
+
+<option value="🇺🇸 USA|USD|$">
+🇺🇸 USA - USD $
+</option>
+
+
+<option value="🇬🇧 UK|GBP|£">
+🇬🇧 UK - GBP £
+</option>
+
+
+<option value="🇪🇺 Europe|EUR|€">
+🇪🇺 Europe - EUR €
+</option>
+
+
+<option value="🇦🇪 UAE|AED|د.إ">
+🇦🇪 UAE - AED د.إ
+</option>
+
+
+<option value="🇸🇦 Saudi Arabia|SAR|﷼">
+🇸🇦 Saudi Arabia - SAR ﷼
+</option>
+
+
+<option value="🇨🇦 Canada|CAD|$">
+🇨🇦 Canada - CAD $
+</option>
+
+
+<option value="🇦🇺 Australia|AUD|$">
+🇦🇺 Australia - AUD $
+</option>
+
+
+<option value="🇨🇳 China|CNY|¥">
+🇨🇳 China - CNY ¥
+</option>
+
+
+<option value="🇹🇷 Turkey|TRY|₺">
+🇹🇷 Turkey - TRY ₺
+</option>
+
+
+</select>
+
+
+
+<select id="userStatus">
+
+<option>Active</option>
+
+<option>Blocked</option>
+
+</select>
+
+
+
+<button onclick="saveUser()" class="add-btn" id="saveBtn">
+
+Save User
+
+</button>
+
+
+</div><table class="user-table">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Email</th>
+
+<th>Country</th>
+
+<th>Balance</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody id="userTable">
+
+
+<tr>
+
+<td>1001</td>
+
+<td>Ali Khan</td>
+
+<td>ali@email.com</td>
+
+<td>🇵🇰 Pakistan (PKR)</td>
+
+<td>₨2500</td>
+
+<td>
+<span class="status-active">
+Active
+</span>
+</td>
+
+
+<td class="actions">
+
+
+<button class="edit-btn" onclick="editUser(this)">
+<i class="fa-solid fa-pen"></i>
+Edit
+</button>
+
+
+<button class="delete-btn" onclick="deleteUser(this)">
+<i class="fa-solid fa-trash"></i>
+Delete
+</button>
+
+
+</td>
+
+</tr>
+
+
+
+<tr>
+
+<td>1002</td>
+
+<td>Ahmed Raza</td>
+
+<td>ahmed@email.com</td>
+
+<td>🇺🇸 USA (USD)</td>
+
+<td>$1800</td>
+
+<td>
+<span class="status-block">
+Blocked
+</span>
+</td>
+
+
+<td class="actions">
+
+
+<button class="edit-btn" onclick="editUser(this)">
+<i class="fa-solid fa-pen"></i>
+Edit
+</button>
+
+
+<button class="delete-btn" onclick="deleteUser(this)">
+<i class="fa-solid fa-trash"></i>
+Delete
+</button>
+
+
+</td>
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+<<script src="users.js"></script>
+
+</body>
+</html>

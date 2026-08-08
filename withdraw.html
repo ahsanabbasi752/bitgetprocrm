@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Withdraw Management | Bitget Pro</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+</head>
+
+
+<body>
+
+
+<div class="sidebar">
+
+
+<div class="logo">
+
+<h2>BITGET PRO</h2>
+
+<p>Secure Admin Panel</p>
+
+</div>
+
+
+<a href="dashboard.html">
+<i class="fa-solid fa-chart-line"></i>
+Dashboard
+</a>
+
+
+<a href="users.html">
+<i class="fa-solid fa-users"></i>
+Users
+</a>
+
+
+<a href="deposits.html">
+<i class="fa-solid fa-money-bill-transfer"></i>
+Deposits
+</a>
+
+
+<a href="withdraw.html" class="active-menu">
+<i class="fa-solid fa-wallet"></i>
+Withdraw
+</a>
+
+
+<a href="transactions.html">
+<i class="fa-solid fa-arrow-right-arrow-left"></i>
+Transactions
+</a>
+
+
+<a href="trading.html">
+<i class="fa-solid fa-chart-column"></i>
+Trading
+</a>
+
+
+<a href="notification.html">
+<i class="fa-solid fa-bell"></i>
+Notifications
+</a>
+
+
+<a href="setting.html">
+<i class="fa-solid fa-gear"></i>
+Settings
+</a>
+
+
+<a href="index.html">
+<i class="fa-solid fa-right-from-bracket"></i>
+Logout
+</a>
+
+
+</div>
+
+
+
+
+
+<div class="main">
+
+
+
+<div class="topbar">
+
+
+<div>
+
+<h1>Withdraw Management</h1>
+
+<p>Manage all withdrawal requests</p>
+
+</div>
+
+
+<div class="admin">
+
+<i class="fa-solid fa-user-circle"></i>
+
+<span>Administrator</span>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>Total Withdraw</h3>
+
+<h1>
+$185,000
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Pending</h3>
+
+<h1>
+21
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Approved</h3>
+
+<h1>
+174
+</h1>
+
+</div>
+
+
+
+<div class="card">
+
+<h3>Rejected</h3>
+
+<h1>
+8
+</h1>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="user-toolbar">
+
+
+<input 
+class="search-input"
+type="text"
+placeholder="Search Withdraw">
+
+
+
+<button onclick="openWithdraw()" class="add-btn">
+
+<i class="fa-solid fa-plus"></i>
+
+New Withdraw
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div id="withdrawBox" class="profile-box" style="display:none;">
+
+
+<h2>
+New Withdraw
+</h2>
+
+
+
+<input 
+id="withdrawUser"
+type="text"
+placeholder="User Name">
+
+
+
+<select id="withdrawCountry">
+
+
+<option value="Pakistan|PKR|₨|🇵🇰">
+🇵🇰 Pakistan - PKR ₨
+</option>
+
+
+<option value="India|INR|₹|🇮🇳">
+🇮🇳 India - INR ₹
+</option>
+
+
+<option value="UAE|AED|د.إ|🇦🇪">
+🇦🇪 UAE - AED د.إ
+</option>
+
+
+<option value="Brazil|BRL|R$|🇧🇷">
+🇧🇷 Brazil - BRL R$
+</option>
+
+
+<option value="Bangladesh|BDT|৳|🇧🇩">
+🇧🇩 Bangladesh - BDT ৳
+</option>
+
+
+<option value="Nepal|NPR|₨|🇳🇵">
+🇳🇵 Nepal - NPR ₨
+</option>
+
+
+<option value="China|CNY|¥|🇨🇳">
+🇨🇳 China - CNY ¥
+</option>
+
+
+<option value="USA|USD|$|🇺🇸">
+🇺🇸 USA - USD $
+</option>
+
+
+<option value="UK|GBP|£|🇬🇧">
+🇬🇧 UK - GBP £
+</option>
+
+
+<option value="Europe|EUR|€|🇪🇺">
+🇪🇺 Europe - EUR €
+</option>
+
+
+<option value="Japan|JPY|¥|🇯🇵">
+🇯🇵 Japan - JPY ¥
+</option>
+
+
+<option value="Saudi Arabia|SAR|﷼|🇸🇦">
+🇸🇦 Saudi Arabia - SAR ﷼
+</option>
+
+
+<option value="Turkey|TRY|₺|🇹🇷">
+🇹🇷 Turkey - TRY ₺
+</option></select>
+
+
+
+<input 
+id="withdrawAmount"
+type="number"
+placeholder="Withdraw Amount">
+
+
+
+<select id="withdrawMethod">
+
+
+<option>
+USDT TRC20
+</option>
+
+
+<option>
+USDT BEP20
+</option>
+
+
+<option>
+BTC
+</option>
+
+
+<option>
+ETH
+</option>
+
+
+<option>
+Bank Transfer
+</option>
+
+
+</select>
+
+
+
+<select id="withdrawStatus">
+
+
+<option>
+Pending
+</option>
+
+
+<option>
+Approved
+</option>
+
+
+<option>
+Rejected
+</option>
+
+
+</select>
+
+
+
+<button onclick="saveWithdraw()" class="add-btn">
+
+Save Withdraw
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<table class="user-table">
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>User</th>
+
+<th>Country</th>
+
+<th>Method</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+
+
+
+<tbody id="withdrawTable">
+
+
+<tr>
+
+<td>2001</td>
+
+<td>Ali Khan</td>
+
+<td>
+🇵🇰 Pakistan (PKR)
+</td>
+
+<td>
+USDT TRC20
+</td>
+
+<td>
+₨50000
+</td>
+
+
+<td>
+
+<span class="status-block">
+Pending
+</span>
+
+</td>
+
+
+<td>
+
+<button class="edit-btn" onclick="approveWithdraw(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectWithdraw(this)">
+Reject
+</button>
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>2002</td>
+
+<td>Ahmed Raza</td>
+
+<td>
+🇮🇳 India (INR)
+</td>
+
+<td>
+BTC
+</td>
+
+<td>
+₹12000
+</td>
+
+
+<td>
+
+<span class="status-active">
+Approved
+</span>
+
+</td>
+
+
+<td>
+
+<button class="edit-btn" onclick="approveWithdraw(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectWithdraw(this)">
+Reject
+</button>
+
+</td>
+
+
+</tr>
+
+
+
+
+
+<tr>
+
+<td>2003</td>
+
+<td>Usman Ali</td>
+
+<td>
+🇦🇪 UAE (AED)
+</td>
+
+<td>
+ETH
+</td>
+
+<td>
+د.إ850
+</td>
+
+
+<td>
+
+<span class="status-block">
+Pending
+</span>
+
+</td>
+
+
+<td>
+
+<button class="edit-btn" onclick="approveWithdraw(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectWithdraw(this)">
+Reject
+</button>
+
+</td>
+
+
+</tr>
+
+
+</tbody>
+
+
+</table>
+
+
+</div><script>
+
+
+function openWithdraw(){
+
+document.getElementById("withdrawBox").style.display="block";
+
+}
+
+
+
+
+
+function saveWithdraw(){
+
+
+let user = document.getElementById("withdrawUser").value;
+
+
+let countryData = document.getElementById("withdrawCountry").value;
+
+
+let amount = document.getElementById("withdrawAmount").value;
+
+
+let method = document.getElementById("withdrawMethod").value;
+
+
+let status = document.getElementById("withdrawStatus").value;
+
+
+
+if(user==="" || amount===""){
+
+
+alert("Please fill User Name and Amount");
+
+
+return;
+
+
+}
+
+
+
+
+let data = countryData.split("|");
+
+
+
+let country = data[0];
+
+let currency = data[1];
+
+let symbol = data[2];
+
+let flag = data[3];
+
+
+
+
+
+let table = document.getElementById("withdrawTable");
+
+
+
+let row = table.insertRow();
+
+
+
+let id = 2000 + table.rows.length;
+
+
+
+row.innerHTML = `
+
+
+<td>${id}</td>
+
+
+<td>${user}</td>
+
+
+<td>
+
+${flag} ${country} (${currency})
+
+</td>
+
+
+<td>
+
+${method}
+
+</td>
+
+
+<td>
+
+${symbol}${amount}
+
+</td>
+
+
+<td>
+
+<span class="status-block">
+
+${status}
+
+</span>
+
+</td>
+
+
+<td>
+
+
+<button class="edit-btn" onclick="approveWithdraw(this)">
+Approve
+</button>
+
+
+<button class="delete-btn" onclick="rejectWithdraw(this)">
+Reject
+</button>
+
+
+</td>
+
+
+`;
+
+
+
+alert("Withdraw Added Successfully");
+
+
+
+document.getElementById("withdrawBox").style.display="none";
+
+
+
+document.getElementById("withdrawUser").value="";
+
+
+document.getElementById("withdrawAmount").value="";
+
+
+
+}
+
+
+
+
+
+function approveWithdraw(button){
+
+
+let row = button.parentElement.parentElement;
+
+
+
+row.cells[5].innerHTML = `
+
+<span class="status-active">
+Approved
+</span>
+
+`;
+
+
+
+alert("Withdraw Approved");
+
+
+}
+
+
+
+
+
+function rejectWithdraw(button){
+
+
+let row = button.parentElement.parentElement;
+
+
+
+row.cells[5].innerHTML = `
+
+<span class="status-block">
+Rejected
+</span>
+
+`;
+
+
+
+alert("Withdraw Rejected");
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
